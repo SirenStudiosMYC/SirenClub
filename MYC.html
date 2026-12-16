@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>MYC Attack · Obsidian</title><style>
+<title>MYC Attack · Azure</title><style>
 html,body{margin:0;overflow:hidden;touch-action:none;overscroll-behavior:none;color:#eee;font-family:system-ui;background:#040914;user-select:none;width:100%;height:100%}
 canvas#world{position:absolute;inset:0;width:100%;height:100%}#edge{position:absolute;pointer-events:none;inset:0;background:radial-gradient(ellipse at center,transparent 53%,#02041866);mix-blend-mode:multiply}
 #flash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 65%,white,#7ffaff 44%,#5842ff 100%);mix-blend-mode:screen;opacity:0}
@@ -762,10 +762,10 @@ canvas#world{position:absolute;inset:0;width:100%;height:100%}#edge{position:abs
 #duo .silent .eq b{animation:none;height:12%}
 #duo .hero-switch{position:absolute;display:flex;align-items:center;flex-direction:column;left:68%;top:87%;transform:translateX(-50%);font-size:var(--thumb)}
 #duo .hero-switch>div{background:#020816d6;display:flex;width:16.5em;height:2.18em;position:relative}
-#duo .hero-switch>div:after{content:"";position:absolute;height:2px;bottom:0;width:1.5em;left:50%;transform:translateX(-170%);background:var(--gold);transition:transform .23s}
-#duo[data-chosen=Aureo] .hero-switch>div:after{transform:translateX(-50%)}
-#duo[data-chosen=Obsidian] .hero-switch>div:after{transform:translateX(70%);background:#ff855a}
-#duo .duo-inner nav{display:grid;grid-template-columns:1fr 1fr 1.28fr;gap:2%}
+#duo .hero-switch>div:after{content:"";position:absolute;height:2px;bottom:0;width:1.5em;left:50%;transform:translateX(-230%);background:var(--gold);transition:transform .23s}
+#duo[data-chosen=Aureo] .hero-switch>div:after{transform:translateX(-110%)}
+#duo[data-chosen=Obsidian] .hero-switch>div:after{transform:translateX(10%);background:#ff855a}
+#duo .duo-inner nav{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 #duo .duo-inner button[data-id]{min-width:0;padding:0 3px;letter-spacing:.04em;font-size:clamp(11px,1.37vw,21px)}
 #duo .duo-inner button[data-id=Obsidian][aria-pressed=true]{background:#50192bea;color:#ffd1b8;border-color:#ff9969;box-shadow:inset 0 -3px #ff855a}
 @media (orientation:portrait){#duo .duo-inner button[data-id]{font-size:clamp(12px,3.6vw,19px)}}
@@ -883,6 +883,16 @@ canvas#world{position:absolute;inset:0;width:100%;height:100%}#edge{position:abs
  #duo .arc main button{box-sizing:border-box;width:100%;min-width:0}
 }
 
+#duo[data-chosen=AzureBunny] .hero-switch>div:after{transform:translateX(130%);background:#77cdff}
+#duo .duo-inner button[data-id=AzureBunny][aria-pressed=true]{color:#c6eaff;background:#102c57;border-color:#65b9ff;box-shadow:inset 0 -3px #60b6ff}
+#duo[data-tab=arsenal] .arc-grid button{padding:1vh 2vh;display:grid;text-align:left;align-content:center;gap:.2vh;min-height:clamp(37px,8.9vh,98px);font-size:clamp(12px,1.48vw,25px)}
+#duo[data-tab=arsenal] .arc-grid em{font:650 clamp(9px,1vw,15px) system-ui;letter-spacing:.09em;color:#94c3db}
+#duo[data-tab=arsenal] .arc-grid [aria-pressed=true] em{color:#084559}
+@media(max-aspect-ratio:1/1){#duo[data-tab=arsenal] .arc-grid{max-height:28vh}#duo[data-tab=arsenal] .arc-grid button{min-height:6.8vh}}
+
+#myc-aim{pointer-events:none;position:fixed;left:50%;top:50%;z-index:3;width:5px;height:5px;border-radius:50%;background:white;box-shadow:0 0 3px #000,0 0 6px currentColor}
+#myc-aim.locked:before{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid currentColor;clip-path:polygon(0 0,35% 0,35% 35%,65% 35%,65% 0,100% 0,100% 35%,65% 35%,65% 65%,100% 65%,100% 100%,65% 100%,65% 65%,35% 65%,35% 100%,0 100%,0 65%,35% 65%,35% 35%,0 35%);filter:drop-shadow(0 0 2px black)}
+
 #msg{max-width:min(440px,85vw);line-height:1.45;color:#cce9fc}
 #retry{margin:18px auto 0;background:#00ded9;border:0;color:#051225;padding:12px 24px;font:bold 16px system-ui;cursor:pointer}
 #cover{z-index:99}
@@ -932,7 +942,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 -->
-<script>window.MYCCompact=navigator.maxTouchPoints>0||matchMedia("(pointer:coarse)").matches||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||!!(navigator.deviceMemory&&navigator.deviceMemory<=4)||new URLSearchParams(location.search).has("mobile")||location.hash.includes("mobile");window.MYCImages={};window.ART={"District": "./myc-64426dcc6f18/District.bin", "Street": "./myc-64426dcc6f18/Street.bin", "Omen": "./myc-64426dcc6f18/Omen.bin", "Ferris": "./myc-64426dcc6f18/Ferris.bin", "Road": "./myc-64426dcc6f18/Road.bin", "Distant": "./myc-64426dcc6f18/Distant.bin", "Stalls": "./myc-64426dcc6f18/Stalls.bin", "sky": "./myc-64426dcc6f18/sky.jpg", "Po": "./myc-64426dcc6f18/Po.bin", "Dipsy": "./myc-64426dcc6f18/Dipsy.bin", "LaaLaa": "./myc-64426dcc6f18/LaaLaa.bin", "Tinky": "./myc-64426dcc6f18/Tinky.bin", "MYC": "./myc-64426dcc6f18/MYC.bin", "Arc": "./myc-64426dcc6f18/Arc.bin", "Throne": "./myc-64426dcc6f18/Throne.bin", "Obsidian": "./myc-b2af7e71986a/Obsidian.bin", "Aureo": "./myc-64426dcc6f18/Aureo.bin", "plume": "./myc-64426dcc6f18/plume.png", "OldSchool": "./myc-64426dcc6f18/OldSchool.bin", "Kintsugi": "./myc-64426dcc6f18/Kintsugi.bin", "World0": "./myc-64426dcc6f18/World0.bin", "World1": "./myc-64426dcc6f18/World1.bin", "World2": "./myc-64426dcc6f18/World2.bin", "World3": "./myc-64426dcc6f18/World3.bin", "World4": "./myc-64426dcc6f18/World4.bin", "World5": "./myc-64426dcc6f18/World5.bin", "city": "./myc-64426dcc6f18/city.jpg", "radiance": "./myc-64426dcc6f18/radiance.jpg"};window.MYCAudio={"axe1.wav": "./myc-64426dcc6f18/axe1.wav", "axe2.wav": "./myc-64426dcc6f18/axe2.wav", "chest.wav": "./myc-64426dcc6f18/chest.wav", "cruise.wav": "./myc-64426dcc6f18/cruise.wav", "dash.wav": "./myc-64426dcc6f18/dash.wav", "hit.wav": "./myc-64426dcc6f18/hit.wav", "hurt.wav": "./myc-64426dcc6f18/hurt.wav", "jump.wav": "./myc-64426dcc6f18/jump.wav", "kill.wav": "./myc-64426dcc6f18/kill.wav", "music.mp3": "./myc-64426dcc6f18/music.mp3", "shot.wav": "./myc-64426dcc6f18/shot.wav", "spawn.wav": "./myc-64426dcc6f18/spawn.wav", "swing.wav": "./myc-64426dcc6f18/swing.wav", "ult.wav": "./myc-64426dcc6f18/ult.wav", "wave.wav": "./myc-64426dcc6f18/wave.wav", "intro.mp3": "./myc-64426dcc6f18/intro.mp3"};if(!window.MYCCompact)Object.assign(window.ART,{"District": "./myc-64426dcc6f18/hd-District.bin", "Omen": "./myc-64426dcc6f18/hd-Omen.bin", "Road": "./myc-64426dcc6f18/hd-Road.bin", "sky": "./myc-64426dcc6f18/hd-sky.jpg", "Po": "./myc-64426dcc6f18/hd-Po.bin", "Dipsy": "./myc-64426dcc6f18/hd-Dipsy.bin", "LaaLaa": "./myc-64426dcc6f18/hd-LaaLaa.bin", "Tinky": "./myc-64426dcc6f18/hd-Tinky.bin", "MYC": "./myc-64426dcc6f18/hd-MYC.bin", "Arc": "./myc-64426dcc6f18/hd-Arc.bin", "Throne": "./myc-64426dcc6f18/hd-Throne.bin", "Obsidian": "./myc-b2af7e71986a/hd-Obsidian.bin", "Aureo": "./myc-64426dcc6f18/hd-Aureo.bin", "plume": "./myc-64426dcc6f18/hd-plume.webp", "OldSchool": "./myc-64426dcc6f18/hd-OldSchool.bin", "city": "./myc-64426dcc6f18/hd-city.webp", "radiance": "./myc-64426dcc6f18/hd-radiance.jpg"});</script><script>/* Third-person orbit in world metres. The scroll wheel changes only the arm length. */
+<script>window.MYCCompact=navigator.maxTouchPoints>0||matchMedia("(pointer:coarse)").matches||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||!!(navigator.deviceMemory&&navigator.deviceMemory<=4)||new URLSearchParams(location.search).has("mobile")||location.hash.includes("mobile");window.MYCImages={};window.ART={"District": "./myc-64426dcc6f18/District.bin", "Street": "./myc-64426dcc6f18/Street.bin", "Omen": "./myc-64426dcc6f18/Omen.bin", "Ferris": "./myc-64426dcc6f18/Ferris.bin", "Road": "./myc-64426dcc6f18/Road.bin", "Distant": "./myc-64426dcc6f18/Distant.bin", "Stalls": "./myc-64426dcc6f18/Stalls.bin", "sky": "./myc-64426dcc6f18/sky.jpg", "Po": "./myc-64426dcc6f18/Po.bin", "Dipsy": "./myc-64426dcc6f18/Dipsy.bin", "LaaLaa": "./myc-64426dcc6f18/LaaLaa.bin", "Tinky": "./myc-64426dcc6f18/Tinky.bin", "MYC": "./myc-64426dcc6f18/MYC.bin", "Arc": "./myc-64426dcc6f18/Arc.bin", "Throne": "./myc-64426dcc6f18/Throne.bin", "AzureBunny": "./myc-36169016ae47/AzureBunny.bin", "Obsidian": "./myc-b2af7e71986a/Obsidian.bin", "Aureo": "./myc-64426dcc6f18/Aureo.bin", "plume": "./myc-64426dcc6f18/plume.png", "OldSchool": "./myc-64426dcc6f18/OldSchool.bin", "Kintsugi": "./myc-64426dcc6f18/Kintsugi.bin", "World0": "./myc-64426dcc6f18/World0.bin", "World1": "./myc-64426dcc6f18/World1.bin", "World2": "./myc-64426dcc6f18/World2.bin", "World3": "./myc-64426dcc6f18/World3.bin", "World4": "./myc-64426dcc6f18/World4.bin", "World5": "./myc-64426dcc6f18/World5.bin", "city": "./myc-64426dcc6f18/city.jpg", "radiance": "./myc-64426dcc6f18/radiance.jpg"};window.MYCAudio={"axe1.wav": "./myc-64426dcc6f18/axe1.wav", "axe2.wav": "./myc-64426dcc6f18/axe2.wav", "chest.wav": "./myc-64426dcc6f18/chest.wav", "cruise.wav": "./myc-64426dcc6f18/cruise.wav", "dash.wav": "./myc-64426dcc6f18/dash.wav", "helix.wav": "./myc-36169016ae47/helix.wav", "hit.wav": "./myc-64426dcc6f18/hit.wav", "hurt.wav": "./myc-64426dcc6f18/hurt.wav", "jump.wav": "./myc-64426dcc6f18/jump.wav", "kill.wav": "./myc-64426dcc6f18/kill.wav", "lobo.wav": "./myc-36169016ae47/lobo.wav", "music.mp3": "./myc-64426dcc6f18/music.mp3", "pulsar.wav": "./myc-36169016ae47/pulsar.wav", "shot.wav": "./myc-64426dcc6f18/shot.wav", "spawn.wav": "./myc-64426dcc6f18/spawn.wav", "swing.wav": "./myc-64426dcc6f18/swing.wav", "ult.wav": "./myc-64426dcc6f18/ult.wav", "vesper.wav": "./myc-36169016ae47/vesper.wav", "wave.wav": "./myc-64426dcc6f18/wave.wav", "intro.mp3": "./myc-64426dcc6f18/intro.mp3"};if(!window.MYCCompact)Object.assign(window.ART,{"District": "./myc-64426dcc6f18/hd-District.bin", "Omen": "./myc-64426dcc6f18/hd-Omen.bin", "Road": "./myc-64426dcc6f18/hd-Road.bin", "sky": "./myc-64426dcc6f18/hd-sky.jpg", "Po": "./myc-64426dcc6f18/hd-Po.bin", "Dipsy": "./myc-64426dcc6f18/hd-Dipsy.bin", "LaaLaa": "./myc-64426dcc6f18/hd-LaaLaa.bin", "Tinky": "./myc-64426dcc6f18/hd-Tinky.bin", "MYC": "./myc-64426dcc6f18/hd-MYC.bin", "Arc": "./myc-64426dcc6f18/hd-Arc.bin", "Throne": "./myc-64426dcc6f18/hd-Throne.bin", "AzureBunny": "./myc-36169016ae47/hd-AzureBunny.bin", "Obsidian": "./myc-b2af7e71986a/hd-Obsidian.bin", "Aureo": "./myc-64426dcc6f18/hd-Aureo.bin", "plume": "./myc-64426dcc6f18/hd-plume.webp", "OldSchool": "./myc-64426dcc6f18/hd-OldSchool.bin", "city": "./myc-64426dcc6f18/hd-city.webp", "radiance": "./myc-64426dcc6f18/hd-radiance.jpg"});</script><script>/* Third-person orbit in world metres. The scroll wheel changes only the arm length. */
 (() => {
  'use strict'
  const rad=Math.PI/180,wrap=a=>Math.atan2(Math.sin(a),Math.cos(a))
@@ -1148,6 +1158,7 @@ THE SOFTWARE.
         };
         button.oncontextmenu = e => e.preventDefault();
       }
+      if(kit>=2)this.buttons.attack.querySelector('i').innerHTML=wrap('<g fill="none" stroke="currentColor" stroke-width="3"><circle cx="24" cy="24" r="15"/><path d="M24 1v13m0 20v13M1 24h13m20 0h13"/></g><circle cx="24" cy="24" r="3"/>');
       if(kit===1)this.buttons.attack.querySelector('i').innerHTML=wrap(glyphs.katana);
       this.clear = () => {
         for (const id of this.pressed.keys()) this.release(id);
@@ -1615,6 +1626,7 @@ THE SOFTWARE.
     swing:[.33,.08,.043,2], hit:[.40,.055,.058,3], dash:[.36,.12,.026,2],
     jump:[.29,.16,.045,2], hurt:[.36,.13,.024,2], kill:[.30,.083,.065,3],
     spawn:[.20,.15,.051,2], ult:[.68,1.7,0,1], chest:[.33,.22,0,1],
+    vesper:[.36,.048,.045,3], lobo:[.51,.11,.04,3], helix:[.19,.041,.023,4], pulsar:[.39,.11,.026,3],
     axe1:[.67,.075,.034,2], axe2:[.67,.075,.034,2], wave:[.30,.40,0,1], shot:[.26,.09,.068,3]
   };
   const clamp = x => Math.max(0, Math.min(1, x));
@@ -1897,4 +1909,4 @@ THE SOFTWARE.
   }
   window.VeilAudio=VeilAudio;
 })();
-</script><script type="module" src="./myc-b2af7e71986a/play.js" onerror="fail(event)"></script></body></html>
+</script><script type="module" src="./myc-36169016ae47/play.js" onerror="fail(event)"></script></body></html>
