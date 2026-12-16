@@ -1,0 +1,101 @@
+import {icon,setupOptions} from './preferences.js'
+import {mark} from './mark.js'
+// Profile shared by the title, reward animation and actual equipment.
+export const cities=['Néopolis','Jardines de Liria','Auralis','Órbita','Plaza Meridian','Caldera']
+export const realm=i=>(i+profile.map)%cities.length
+export const heroes=['MYC','Aureo','Obsidian']
+export const heroName=id=>({MYC:'Dions',Aureo:'MYC',Obsidian:'Obsidian'})[id]
+export const kitFor=id=>profile.kit[heroes.indexOf(id)]
+const slot='myc.arc.1'
+export const profile={kit:[0,1,1],map:0,mode:0,axe:0,gun:0,owned:[],chests:1,cleared:0}
+try{
+ const p=JSON.parse(localStorage.getItem(slot))
+ if(p&&Array.isArray(p.owned)){
+   profile.owned=p.owned.filter(Number.isInteger)
+   // Preserve existing two-character inventories and unlocked maps.
+   if(Array.isArray(p.kit))heroes.forEach((_,i)=>{
+     if(p.kit[i]===0||p.kit[i]===1)profile.kit[i]=p.kit[i]
+   })
+   for(const [k,n] of Object.entries({map:5,chests:99999,cleared:63}))profile[k]=Math.min(n,Math.max(0,p[k]|0))
+ }
+}catch{}
+export function persist(){try{localStorage.setItem(slot,JSON.stringify(profile))}catch{}}
+export const itemName=i=>i?'Golden Katana':'Old School'
+export const modelName=i=>i?'Kintsugi':'OldSchool'
+export function title(screen,options){
+ const {say,current,play,lang,chooseMap,object,preview}=options
+ let tab=['options','audio','general'].includes(preview)?'options':preview==='maps'?'maps':preview==='characters'?'character':preview==='arsenal'?'arsenal':'home',notice=''
+ const home=document.createElement('div');home.className='arc';screen.append(home)
+ const inner=screen.querySelector('.duo-inner')
+ const button=(key,text,active=false)=>'<button data-go="'+key+'" aria-pressed="'+active+'">'+text+'</button>'
+ const settings=setupOptions(home,options)
+ let row=0
+ const highlight=i=>{
+  row=(i+5)%5
+  for(const [j,b] of [...home.querySelectorAll('[data-row]')].entries())b.classList.toggle('lit',j===row)
+ }
+ home.addEventListener('pointermove',e=>{const b=e.target.closest('[data-row]');if(b&&row!==+b.dataset.row)highlight(+b.dataset.row)})
+ home.addEventListener('focusin',e=>{if(e.target.hasAttribute('data-row'))highlight(+e.target.dataset.row)})
+ inner.insertAdjacentHTML('afterbegin',mark)
+ inner.insertAdjacentHTML('beforeend',button('home',''))
+ function render(){
+  const back=button('home',say('Back','Volver')),start=button('play',say('Play','Jugar'),true)
+  inner.querySelector('p').textContent=say('Select your character','Elige tu personaje')
+  inner.querySelector('.duo-go').textContent=say('Play','Jugar')
+  inner.querySelector('[data-go=home]').textContent=say('Back','Volver')
+  screen.dataset.tab=tab
+  inner.hidden=tab!=='character'
+  home.hidden=tab==='character'
+  const portrait=heroName(current())
+  if(tab==='home'){
+   const rows=[['play',say('Play','Jugar')],['character',say('Character','Personaje')],['arsenal','Arsenal'],['maps',say('Maps','Mapas')],['options',say('Options','Opciones')]]
+   const audioLabel=options.muted()?say('Muted','Silencio'):say('Sound','Audio')
+   const arrow='<svg width="16" height="20" viewBox="0 0 16 20" fill="none"><path d="M5 3L12 10 5 17" stroke="currentColor" stroke-width="2.4"/></svg>'
+   const hint=options.touch?say('Drag to rotate  /  Tap to zoom','Arrastra para girar  /  Toca para acercar'):say('Drag to rotate   /   Scroll to zoom','Arrastra para girar   /   Rueda para acercar')
+   home.innerHTML=mark+'<main>'+rows.map(([k,n],i)=>'<button data-go="'+k+'" data-row="'+i+'" style="--order:'+i+'"><span>'+icon(i)+'</span>'+n+arrow+'</button>').join('')+'</main>'+
+   '<div class="stage-settings">'+button('lang',icon(5)+lang())+button('sound','<i class="eq"><b></b><b></b><b></b><b></b><b></b></i><span>'+audioLabel+'</span>')+'</div>'+
+   '<button class="district" data-go="maps"><i></i><span><em>'+say('District','Distrito')+' '+String(profile.map+1).padStart(2,'0')+'</em>'+cities[profile.map]+'</span></button>'+
+   '<div class="hero-switch"><div>'+button('prev',arrow)+button('character',portrait)+button('next',arrow)+'</div><small>'+hint+'</small></div>'
+   home.querySelector('[data-go=sound]').classList.toggle('silent',options.muted())
+   home.querySelector('[data-go=prev]').ariaLabel=say('Previous character','Personaje anterior')
+   home.querySelector('[data-go=next]').ariaLabel=say('Next character','Personaje siguiente')
+   screen.dataset.chosen=current()
+   highlight(row)
+  }else if(tab==='options')settings.render()
+  else if(tab==='maps'){
+   home.innerHTML='<article><small>MYC &nbsp; / &nbsp; 06 × 10</small><h2>'+say('Starting world','Mundo inicial')+'</h2><div class="arc-grid">'+cities.map((n,i)=>button('map'+i,String(i+1).padStart(2,'0')+' &nbsp; '+n+(profile.cleared&(1<<i)?' ◆':''),i===profile.map)).join('')+'</div><p>'+say('A portal opens every 10 waves.','Se abre un portal cada 10 rondas.')+'</p><footer>'+back+start+'</footer></article>'
+  }else if(tab==='arsenal'){
+   const which=kitFor(current())
+   home.innerHTML='<article><small>'+portrait+' &nbsp; / &nbsp; '+say('ARSENAL','ARSENAL')+'</small><h2>'+itemName(which)+'</h2><div class="arc-grid">'+[0,1].map(i=>button('kit'+i,itemName(i),i===which)).join('')+'</div><p>'+say('Chain kills in 3 s to fuel the flames.','Encadena bajas en 3 s para avivar el fuego.')+'</p><footer>'+back+start+'</footer></article>'
+  }
+  object(tab==='arsenal'?modelName(kitFor(current())):null)
+ }
+ screen.addEventListener('click',e=>{
+  const k=e.target.closest('[data-go]')?.dataset.go
+  if(!k)return
+  notice=''
+  if(k==='play')return play.click()
+  if(k==='prev'||k==='next'){options.swap(k==='prev'?-1:1);refreshHero();return}
+  if(k==='lang')return options.changeLanguage()
+  else if(k==='sound'){
+    const toggle=home.querySelector('[data-go=sound]'),off=options.sound()
+    toggle.classList.toggle('silent',off)
+    toggle.querySelector('span').textContent=off?say('Muted','Silencio'):say('Sound','Audio')
+    return
+  }
+  else if(/^kit[01]$/.test(k)){profile.kit[heroes.indexOf(current())]=Number(k[3]);persist()}
+  else if(/^(map)\d+$/.test(k)){
+    const [,key,num]=k.match(/^(\D+)(\d+)$/);profile[key]=Number(num)
+    if(key==='map')chooseMap()
+    persist()
+  }else tab=k
+  render()
+ })
+ render()
+ function refreshHero(){
+   screen.dataset.chosen=current()
+   const b=home.querySelector('.hero-switch [data-go=character]')
+   if(b)b.textContent=heroName(current())
+ }
+ return {optionKey:settings.key,tab:()=>tab,row:()=>row,move:d=>highlight(row+d),accept:()=>home.querySelector('[data-row="'+row+'"]')?.click(),back:()=>{if(tab!=='home'){tab='home';render()}else highlight(0)},refreshHero,refresh:render}
+}
