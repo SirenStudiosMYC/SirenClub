@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#110507">
+<meta name="color-scheme" content="dark">
+<title>Club 33 — Horde Survival</title>
+<meta name="description" content="Fight through seven districts in a 3D first- or third-person survival shooter. Earn points, unlock wall weapons and defeat the Order.">
+<link rel="icon" href="club33-d6ebe9c08703/eye.svg">
+<link rel="preload" href="club33-d6ebe9c08703/world/sector7.webp" as="image" fetchpriority="high">
+<link rel="preload" href="club33-d6ebe9c08703/fonts/barlow-condensed700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="club33-d6ebe9c08703/game.css">
+</head>
+<body>
+<canvas id="world" tabindex="-1" aria-label="Game view"></canvas>
+<main id="home" class="screen">
+ <img id="poster" src="club33-d6ebe9c08703/world/sector7.webp" alt="" fetchpriority="high" draggable="false">
+ <div class="matte"></div>
+ <canvas id="sparks" aria-hidden="true"></canvas>
+ <h1 class="sr">Club 33</h1>
+ <header>
+  <div class="brand"><i data-icon="sigil"></i><span>SIREN <b>STUDIOS</b></span></div>
+  <nav class="utility">
+   <button class="icon" data-act="sound" aria-label="Toggle sound" title="Toggle sound"><i data-icon="sound"></i></button>
+   <button class="icon" data-act="settings" aria-label="Settings" title="Settings"><i data-icon="settings"></i></button>
+   <button class="icon" data-act="full" aria-label="Fullscreen" title="Fullscreen"><i data-icon="expand"></i></button>
+  </nav>
+ </header>
+ <div class="titleline"><span>HORDE SURVIVAL</span></div>
+ <div class="deploy">
+  <div class="choose"><span>Select operator</span></div>
+  <div id="players" role="group" aria-label="Select operator"></div>
+  <div id="trait"></div>
+  <button id="launch" class="mainAction" data-act="launch"><i data-icon="play"></i><span>Start run</span><kbd>Enter</kbd></button>
+ </div>
+ <div class="homeFoot">
+  <div class="helpLinks">
+   <button data-act="guide"><i data-icon="book"></i>Field guide</button>
+   <button data-act="weapons"><i data-icon="gun"></i>Armory</button>
+  </div>
+  <div class="difficulty">
+   <div class="eyebrow">Difficulty</div>
+   <div class="change"><button aria-label="Previous difficulty" data-act="modePrev"><i data-icon="left"></i></button><button data-act="modeNext" id="mode"></button><button aria-label="Next difficulty" data-act="modeNext"><i data-icon="right"></i></button></div>
+  </div>
+ </div>
+ <div id="best"></div>
+</main>
+<section id="loader" class="screen" hidden>
+ <div id="loadPhoto"></div><div class="mist"></div>
+ <div class="loadingdata">
+  <div class="eyebrow" id="sectorNumber"></div>
+  <h2 id="sectorName"></h2>
+  <div id="sectorThreat"></div>
+  <div class="loadingMeter"><b></b></div><div class="loadingLine"><span id="loadText">Preparing district</span><span id="loadPercent"></span></div>
+  <div id="loadHint"></div>
+ </div>
+</section>
+<section id="hud" class="screen" hidden aria-label="Combat display">
+ <div id="veil"></div><div id="pain"></div><div id="pulse"></div>
+ <canvas id="markers"></canvas>
+ <div class="sector">
+  <div class="sectorid"><i data-icon="sigil"></i><span id="levelNum"></span></div>
+  <div class="sectorlabel"><div id="district"></div><div class="waveText"><span id="wave"></span><b></b><span id="remaining"></span></div><div id="wavebar"></div></div>
+ </div>
+ <div id="topright">
+  <div class="pts"><i data-icon="points"></i><span id="points"></span></div>
+  <button class="gameButton" data-act="pause" aria-label="Pause" title="Pause (Esc)"><i data-icon="pause"></i></button>
+ </div>
+ <div id="boss" hidden><div><b id="bossName"></b><span id="bossHP"></span></div><div class="bossTrack"><b></b></div><span id="bossMove"></span></div>
+ <div id="event" hidden><span id="eventSmall"></span><strong id="eventBig"></strong><span id="eventSub"></span></div>
+ <div id="countdown" hidden><span></span><button data-act="advance"></button></div>
+ <canvas id="radar" width="224" height="224"></canvas>
+ <div id="streak" hidden></div>
+ <div id="reticle"><span></span><b></b><em></em><s></s><i></i></div>
+ <div id="crosshit">×</div>
+ <div id="actionText"></div>
+ <div id="notice" hidden></div>
+ <button id="offer" data-act="interact" hidden></button>
+ <div id="vitals">
+  <img id="headshot" alt="">
+  <div class="meters">
+   <div id="playerlabel"></div>
+   <div class="stat shield"><i data-icon="shield"></i><div><b id="armor"></b></div><span id="armorNum"></span></div>
+   <div class="stat health"><i data-icon="heart"></i><div><b id="life"></b></div><span id="lifeNum"></span></div>
+  </div>
+  <div class="kit"><i data-icon="heal"></i><b id="kits"></b><kbd>H</kbd></div>
+ </div>
+ <div id="weaponHud"><div id="weaponName"></div><div class="ammoRow"><i id="weaponIcon" data-icon="ammo"></i><b id="ammo"></b><small id="reserve"></small></div>
+ <div id="rounds"></div><div class="desktopOnly"><kbd>R</kbd> Reload <kbd>Q</kbd> Blade <kbd>V</kbd> View</div></div>
+ <div id="keyHelp" class="desktopOnly"></div>
+ <div id="touch">
+  <div id="stick"><div></div><i data-icon="sprint"></i></div>
+  <div id="fingerAim">Drag to look</div>
+  <div id="mobileKeys"></div>
+ </div>
+</section>
+<section id="sheet" class="screen" hidden aria-label="Game menu">
+ <div id="dialog" role="dialog" aria-modal="true"></div>
+</section>
+<div id="snack" role="status" hidden></div>
+<noscript>Enable JavaScript to play Club 33.</noscript>
+<script type="module" src="club33-d6ebe9c08703/game.js"></script>
+</body>
+</html>
