@@ -7,15 +7,15 @@
 <meta name="color-scheme" content="dark">
 <title>Club 33 — Horde Survival</title>
 <meta name="description" content="Fight through seven districts in a 3D first- or third-person survival shooter. Earn points, unlock wall weapons and defeat the Order.">
-<link rel="icon" href="club33-b83c571c1eea/eye.svg">
-<link rel="preload" href="club33-b83c571c1eea/world/sector7.webp" as="image" fetchpriority="high">
-<link rel="preload" href="club33-b83c571c1eea/fonts/barlow-condensed700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="club33-b83c571c1eea/game.css">
+<link rel="icon" href="club33-4df2079c93ab/eye.svg">
+<link rel="preload" href="club33-4df2079c93ab/world/sector7.webp" as="image" fetchpriority="high">
+<link rel="preload" href="club33-4df2079c93ab/fonts/barlow-condensed700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="club33-4df2079c93ab/game.css">
 </head>
 <body>
 <canvas id="world" tabindex="-1" aria-label="Game view"></canvas>
 <main id="home" class="screen">
- <img id="poster" src="club33-b83c571c1eea/world/sector7.webp" alt="" fetchpriority="high" draggable="false">
+ <img id="poster" src="club33-4df2079c93ab/world/sector7.webp" alt="" fetchpriority="high" draggable="false">
  <div class="matte"></div>
  <canvas id="sparks" aria-hidden="true"></canvas>
  <h1 class="sr">Club 33</h1>
@@ -66,6 +66,7 @@
  </div>
  <div id="topright">
   <div class="pts"><i data-icon="points"></i><span id="points"></span></div>
+  <button class="gameButton" id="mic" hidden data-act="netMic" aria-label="Enable mic (M)" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-3 0h6"/><path class="slash" d="M3 3l18 18"/></svg></button>
   <button class="gameButton" data-act="pause" aria-label="Pause" title="Pause (Esc)"><i data-icon="pause"></i></button>
  </div>
  <div id="boss" hidden><div><b id="bossName"></b><span id="bossHP"></span></div><div class="bossTrack"><b></b></div><span id="bossMove"></span></div>
@@ -102,6 +103,6 @@
 </section>
 <div id="snack" role="status" hidden></div>
 <noscript>Enable JavaScript to play Club 33.</noscript>
-<script type="module" src="club33-b83c571c1eea/game.js"></script>
+<script type="module" src="club33-4df2079c93ab/game.js"></script>
 </body>
 </html>
